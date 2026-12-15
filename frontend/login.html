@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicWatch — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding: 24px;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px 26px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #1d4ed8;
+      flex-shrink: 0;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #475569;
+      margin: 4px 0 22px;
+      padding-left: 18px;
+    }
+    .step-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .optional { font-weight: 400; color: #94a3b8; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+    input::placeholder { color: #94a3b8; }
+    input:focus {
+      border-color: #1d4ed8;
+      outline: none;
+    }
+    .otp-input {
+      letter-spacing: 0.35em;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 11px;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .primary-btn:hover:not(:disabled) { background: #1e40af; }
+    .primary-btn:disabled { background: #93a7d8; cursor: not-allowed; }
+    .secondary-btn {
+      width: 100%;
+      padding: 10px;
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .secondary-btn:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+    .secondary-btn:disabled { color: #94a3b8; cursor: not-allowed; }
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .email-hint {
+      font-size: 0.83rem;
+      color: #475569;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+    .status-box {
+      margin-top: 14px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      display: none;
+    }
+    .status-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <main class="auth-container">
+    <div class="brand"><span class="brand-dot"></span> CivicWatch</div>
+    <div class="brand-sub">Dhanbad Road Network</div>
+
+    <!-- STEP 1: Email (and optional name) -->
+    <form id="emailForm">
+      <div class="step-label">Step 1 of 2</div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="fullName">Full name <span class="optional">(optional)</span></label>
+        <input type="text" id="fullName" placeholder="Your name" autocomplete="name" />
+      </div>
+
+      <button type="submit" class="primary-btn" id="sendOtpBtn">Send OTP</button>
+    </form>
+
+    <!-- STEP 2: 6-digit code -->
+    <form id="otpForm" class="hidden">
+      <div class="step-label">Step 2 of 2</div>
+      <p class="email-hint">Code sent to <strong id="displayEmail"></strong></p>
+
+      <div class="form-group">
+        <label for="otpCode">Enter the 6-digit code</label>
+        <input type="text" id="otpCode" class="otp-input" maxlength="6" inputmode="numeric"
+               autocomplete="one-time-code" placeholder="••••••" required />
+      </div>
+
+      <button type="submit" class="primary-btn" id="verifyOtpBtn">Verify &amp; Sign In</button>
+
+      <div class="button-row">
+        <button type="button" class="secondary-btn" id="resendOtpBtn">Resend OTP</button>
+        <button type="button" class="secondary-btn" id="changeEmailBtn">Change Email</button>
+      </div>
+    </form>
+
+    <div id="statusBox" class="status-box"></div>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

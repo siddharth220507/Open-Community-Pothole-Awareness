@@ -1,0 +1,14 @@
+.env
+*.env
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+backend/uploads/
+webcam-detector/captures/
+webcam-detector/models/*.pt
+gps_debug.txt
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

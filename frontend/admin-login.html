@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicWatch Admin — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding: 20px;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px 26px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #1d4ed8;
+      flex-shrink: 0;
+    }
+    .admin-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .subtitle {
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .phone-wrapper {
+      display: flex;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+    .phone-wrapper:focus-within, input:focus {
+      border-color: #1d4ed8;
+      outline: none;
+    }
+    .prefix {
+      background: #f8fafc;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #475569;
+      border-right: 1px solid #e2e8f0;
+      user-select: none;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+    .phone-wrapper input { border: none; border-radius: 0; }
+    .otp-input {
+      letter-spacing: 0.35em;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 11px 14px;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .primary-btn:hover:not(:disabled) { background: #1e40af; }
+    .primary-btn:disabled { background: #93a7d8; cursor: not-allowed; }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #475569;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 12px;
+      display: inline-block;
+    }
+    .link-btn:hover { color: #0f172a; text-decoration: underline; }
+    .email-otp-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .status-box {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      display: none;
+    }
+    .status-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .dev-otp-banner {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .dev-otp-banner strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+    }
+    .portal-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .back-link {
+      color: #64748b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { color: #0f172a; text-decoration: underline; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <main class="auth-container">
+    <div class="brand-row">
+      <div class="brand"><span class="brand-dot"></span> CivicWatch Admin</div>
+      <span class="admin-pill">Municipal Ops</span>
+    </div>
+    <p class="subtitle">Municipal staff only.</p>
+
+    <!-- STEP 1: Registered Admin Mobile Number -->
+    <form id="phoneForm">
+      <div class="form-group">
+        <label for="phoneNumber">Admin mobile number</label>
+        <div class="phone-wrapper">
+          <span class="prefix">+91</span>
+          <input type="tel" id="phoneNumber" maxlength="10" inputmode="numeric" placeholder="9876543210" required />
+        </div>
+      </div>
+
+      <button type="submit" class="primary-btn" id="sendOtpBtn">Send Admin OTP</button>
+    </form>
+
+    <!-- STEP 2: 6-Digit OTP Verification -->
+    <form id="otpForm" class="hidden">
+      <div class="form-group">
+        <label for="otpCode">Enter the 6-digit code sent to <strong id="displayPhone"></strong></label>
+        <input type="text" id="otpCode" class="otp-input" maxlength="6" inputmode="numeric" placeholder="••••••" required />
+      </div>
+
+      <button type="submit" class="primary-btn" id="verifyOtpBtn">Verify &amp; Enter Portal</button>
+      <button type="button" class="link-btn" id="changePhoneBtn">&larr; Change mobile number</button>
+    </form>
+
+    <a href="/login.html" class="link-btn email-otp-link">Sign in with email OTP &rarr;</a>
+
+    <div id="devOtpBanner" class="dev-otp-banner hidden"></div>
+    <div id="statusBox" class="status-box"></div>
+
+    <div class="portal-footer">
+      <a href="/" class="back-link">&larr; Citizen Portal</a>
+    </div>
+  </main>
+
+  <script>
+    const API_ORIGIN = window.location.protocol.startsWith('http')
+      ? window.location.origin
+      : 'http://localhost:5000';
+    const API_BASE = API_ORIGIN + '/api/auth';
+
+    let currentPhone = '';
+
+    const phoneForm = document.getElementById('phoneForm');
+    const otpForm = document.getElementById('otpForm');
+    const phoneInput = document.getElementById('phoneNumber');
+    const otpInput = document.getElementById('otpCode');
+    const displayPhone = document.getElementById('displayPhone');
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+    const changePhoneBtn = document.getElementById('changePhoneBtn');
+    const statusBox = document.getElementById('statusBox');
+    const devOtpBanner = document.getElementById('devOtpBanner');
+
+    function showStatus(message, type = 'info') {
+      statusBox.textContent = message;
+      statusBox.className = 'status-box status-' + type;
+      statusBox.style.display = 'block';
+    }
+
+    function clearStatus() {
+      statusBox.style.display = 'none';
+      statusBox.textContent = '';
+    }
+
+    function showDevOtp(otp) {
+      if (!otp) {
+        devOtpBanner.classList.add('hidden');
+        devOtpBanner.innerHTML = '';
+        return;
+      }
+      devOtpBanner.innerHTML = 'Dev Mode OTP: <strong>' + String(otp).replace(/</g, '&lt;') + '</strong> (valid for 5 mins)';
+      devOtpBanner.classList.remove('hidden');
+    }
+
+    // If already signed in as admin, redirect directly to /admin.html
+    (async function checkExistingAdminSession() {
+      const existingToken = localStorage.getItem('civicwatch_token');
+      if (!existingToken) return;
+      try {
+        const res = await fetch(API_BASE + '/me', {
+          headers: { Authorization: 'Bearer ' + existingToken }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.user && data.user.role === 'admin') {
+          window.location.replace('/admin.html');
+        }
+      } catch (_) {
+        // Stay on login page
+      }
+    })();
+
+    phoneForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearStatus();
+      showDevOtp(null);
+
+      const phone = phoneInput.value.trim();
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        showStatus('Please enter a valid 10-digit Indian mobile number.', 'error');
+        return;
+      }
+
+      sendOtpBtn.disabled = true;
+      sendOtpBtn.textContent = 'Sending OTP...';
+
+      try {
+        const res = await fetch(API_BASE + '/send-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone_number: phone })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to send OTP. Ensure this admin number is registered.');
+        }
+
+        currentPhone = phone;
+        displayPhone.textContent = data.phone_number || ('+91' + phone);
+
+        phoneForm.classList.add('hidden');
+        otpForm.classList.remove('hidden');
+        otpInput.focus();
+
+        if (data.dev_otp) {
+          showDevOtp(data.dev_otp);
+        } else {
+          showStatus('OTP sent to your registered mobile number.', 'info');
+        }
+      } catch (err) {
+        showStatus(err.message, 'error');
+      } finally {
+        sendOtpBtn.disabled = false;
+        sendOtpBtn.textContent = 'Send Admin OTP';
+      }
+    });
+
+    otpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearStatus();
+
+      const otp = otpInput.value.trim();
+      if (!/^\d{6}$/.test(otp)) {
+        showStatus('Enter the 6-digit numeric OTP.', 'error');
+        return;
+      }
+
+      verifyOtpBtn.disabled = true;
+      verifyOtpBtn.textContent = 'Verifying...';
+
+      try {
+        const res = await fetch(API_BASE + '/verify-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone_number: currentPhone, otp })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.token) {
+          throw new Error(data.error || 'OTP verification failed.');
+        }
+
+        // Strict Municipal Admin role check before storing session or redirecting
+        if (!data.user || data.user.role !== 'admin') {
+          showDevOtp(null);
+          showStatus('Access denied: This account does not have Municipal Admin privileges.', 'error');
+          return;
+        }
+
+        localStorage.setItem('civicwatch_token', data.token);
+        localStorage.setItem('civicwatch_user', JSON.stringify(data.user));
+        showStatus('Admin verified (' + (data.user.full_name || 'Admin') + '). Entering Operations Portal...', 'success');
+
+        setTimeout(() => {
+          window.location.replace('/admin.html');
+        }, 350);
+      } catch (err) {
+        showStatus(err.message, 'error');
+      } finally {
+        verifyOtpBtn.disabled = false;
+        verifyOtpBtn.textContent = 'Verify & Enter Portal';
+      }
+    });
+
+    changePhoneBtn.addEventListener('click', () => {
+      otpForm.classList.add('hidden');
+      phoneForm.classList.remove('hidden');
+      otpInput.value = '';
+      showDevOtp(null);
+      clearStatus();
+    });
+  </script>
+</body>
+</html>

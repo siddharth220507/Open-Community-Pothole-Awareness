@@ -1,0 +1,6 @@
+ultralytics>=8.3.0
+opencv-python>=4.9.0
+huggingface_hub>=0.24.0
+requests>=2.31.0
+lapx>=0.5.5
+pyserial>=3.5
